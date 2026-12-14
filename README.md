@@ -45,6 +45,18 @@ Verified against inspect_ai 0.3.297:
 | — answer `none` everywhere | accuracy 0.333 (the three false-premise items) |
 | — answer `0` everywhere | accuracy 0.000 |
 
+## Reported results
+
+One run per model, temperature 0 where supported, all through the same OpenAI-compatible proxy. Full predictions: https://github.com/xiaoyuanagi/acv-bench/tree/main/results
+
+| model | score | misses |
+| --- | --- | --- |
+| gemini-4-neon | 9/9 | — |
+| gpt-5.6-sol | 8/9 | clock (answered 10:41) |
+| gpt-6.3-astra | 6/9 | two false premises (answered `2`), clock (11:40) |
+| claude-opus-5 | 5/9 | one false premise, counting (24 of 30 keys), geometry, clock |
+| kimi-k3.1-pro | 5/9 | four empty completions from the endpoint, scored as wrong |
+
 ## Same benchmark elsewhere
 
 - Dataset card and official evaluator: https://huggingface.co/datasets/yuntian-cong/acv-bench
