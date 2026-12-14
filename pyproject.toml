@@ -1,0 +1,23 @@
+[project]
+name = "acv-bench-inspect"
+version = "1.0.0"
+description = "Inspect AI task for ACV-Bench: adversarial counting and false-premise visual QA"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yuntian Cong" }]
+dependencies = [
+    "inspect-ai>=0.3.0",
+    "huggingface-hub>=0.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/xiaoyuanagi/acv-bench"
+Dataset = "https://huggingface.co/datasets/yuntian-cong/acv-bench"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
