@@ -33,6 +33,18 @@ Rule-based, no LLM judge:
 
 `\boxed{...}` is honoured when present. The grader is a faithful port of the official `evaluate.py` in the dataset repo and of the Codabench scorer for the same benchmark.
 
+## Validation
+
+Verified against inspect_ai 0.3.297:
+
+| check | result |
+| --- | --- |
+| `inspect eval ... --model mockllm/model --limit 3` | runs, downloads data, scores |
+| `tests/test_scoring.py` (gold variants, paraphrases, adversarial negatives) | all pass |
+| `tests/oracle_check.py` — answer every item with a gold variant | accuracy 1.000 |
+| — answer `none` everywhere | accuracy 0.333 (the three false-premise items) |
+| — answer `0` everywhere | accuracy 0.000 |
+
 ## Same benchmark elsewhere
 
 - Dataset card and official evaluator: https://huggingface.co/datasets/yuntian-cong/acv-bench
